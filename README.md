@@ -1,10 +1,20 @@
-# Protecting medical records in Azure
+# CareWell | Protecting medical records in Azure
 
-**Younas Sohail · Cloud infrastructure portfolio · Microsoft Azure**
+**Azure blocked an attempt to delete a finalized report.** I also restored an earlier version of a working report and recovered a deleted snapshot. Those tests address two different risks in a hospital records system — losing a signed report and overwriting a draft.
 
-In a fictional five-branch hospital, a ransomware incident made patient histories unavailable for three days. I built an 18-resource Azure pilot with sample files to explore three questions. Who can reach a report? Can an operator delete a finalized copy? How can staff recover an earlier version?
+I built this 18-resource Azure lab with fictional records. The scenario follows a five-branch hospital after ransomware disrupted access to patient histories for three days.
 
-[Read the 10-page case study](docs/Case-study.pdf) · [Review the test results](testing/results.md) · [Explore the lab design](architecture/design.md) · [View the Azure screenshot gallery](screenshots/)
+[Case study (10-page PDF)](docs/Case-study.pdf) · [Screenshot gallery](screenshots/) · [Test results](testing/results.md) · [LinkedIn walkthrough](https://www.linkedin.com/feed/update/urn:li:ugcPost:7541946242399080449/)
+
+## What I tested
+
+| Test | Result | Evidence |
+| --- | --- | --- |
+| Private access | Upload and download succeeded from the workstation. An external listing returned HTTP 403. | [Network settings](screenshots/01-networking/12.png) |
+| Retention | Azure blocked deletion during a one-day test. The policy remained unlocked. | [Deletion error](screenshots/07-validation/30.png) |
+| Recovery | I restored a previous blob version and recovered a snapshot. Direct blob undelete remains untested. | [Recovery notes](testing/results.md) |
+| Malware scanning | Defender scanned six objects in 15 seconds with no threats, skips or failures. | [Scan results](screenshots/06-monitoring/49.png) |
+| Audit logging | Reading tags returned 403 while downloading the same file returned 200. | [KQL query](testing/operations.kql) · [Operations](screenshots/06-monitoring/53.png) |
 
 ## Private access path
 
@@ -16,19 +26,22 @@ flowchart TD
   Storage --> Working[Versioned working reports]
   Storage --> Final[Final reports under retention]
   Storage -. Managed identity .-> KV[Azure Key Vault]
-  Storage -. Activity logs .-> LA[Log Analytics]
+  Storage -. Blob diagnostics .-> LA[Log Analytics]
   VM -->|Outbound web traffic| NAT[NAT gateway]
 ~~~
 
-## What I verified
+## Skills and technologies
 
-- A private workstation could upload and retrieve a sample file. An external request failed with public access disabled.
-- Azure rejected a delete during the one-day retention test. The policy remained unlocked for the exercise.
-- I restored a previous version and recovered a deleted snapshot. Direct blob undelete remains a separate test.
-- A tag lookup failed while the file download succeeded. The [audit query](testing/operations.kql) distinguishes the operations.
+- **Networking.** I used Azure Bastion for administration, Private Link and private DNS for storage, and a NAT gateway for outbound internet access.
+- **Identity and encryption.** I configured Microsoft Entra ID, container-level Azure RBAC and a customer-managed key in Key Vault. I verified the reader assignments in the portal. Testing requests as the application identity is still pending.
+- **Operations.** I used PowerShell to check connectivity and KQL in Log Analytics to distinguish a failed tag lookup from a successful download.
 
 ## Explore the project
 
 This is a documented portal lab. The [tiering example](policies/tiering-example.json) is disabled, limited to a sample container and excludes automatic deletion. It demonstrates the structure of the rule. The [design notes](architecture/design.md) explain how the lab policy differed.
 
 The project uses fictional records. I excluded private Azure screenshots, identifiers and raw logs. This pilot does not establish clinical readiness, ransomware recovery time or regulatory compliance.
+
+## Acknowledgment
+
+I completed this lab during PSEB cloud infrastructure training at PNY Trainings. Thank you to [Muhammad Arslan Akmal](https://www.linkedin.com/in/arslanakmal/) for your guidance.

@@ -1,0 +1,38 @@
+# Local Azure credentials, keys and deployment state
+.azure/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.tfstate*
+.terraform/
+*.tfvars
+*.publishsettings
+
+# Original lab exports and submissions
+rg-carewell-records/
+raw/
+private/
+*.log
+*.har
+*.zip
+*.csv
+*.docx
+*.pdf
+!/docs/Case-study.pdf
+# Review new screenshots before explicitly staging them.
+*.png
+*.jpg
+*.jpeg
+!/screenshots/01-networking/12.png
+!/screenshots/01-networking/61.png
+!/screenshots/02-encryption/4.png
+!/screenshots/03-storage/9.png
+!/screenshots/04-access-control/44.png
+!/screenshots/05-data-protection/8.png
+!/screenshots/06-monitoring/49.png
+!/screenshots/06-monitoring/53.png
+!/screenshots/07-validation/30.png
