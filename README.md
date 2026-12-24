@@ -4,7 +4,7 @@
 
 In a fictional five-branch hospital, a ransomware incident made patient histories unavailable for three days. I built an 18-resource Azure pilot with sample files to explore three questions. Who can reach a report? Can an operator delete a finalized copy? How can staff recover an earlier version?
 
-[Read the 10-page case study](docs/Case-study.pdf) · [Review the test results](testing/results.md) · [Explore the lab design](architecture/design.md)
+[Read the 10-page case study](docs/Case-study.pdf) · [Review the test results](testing/results.md) · [Explore the lab design](architecture/design.md) · [View the Azure screenshot gallery](screenshots/)
 
 ## Private access path
 
