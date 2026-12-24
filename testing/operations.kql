@@ -1,0 +1,6 @@
+StorageBlobLogs
+| where TimeGenerated > ago(24h)
+| where OperationName in ("PutBlob", "ListBlobs", "GetBlobTags", "GetBlob", "DeleteBlob")
+| project TimeGenerated, OperationName, AuthenticationType, StatusCode
+| order by TimeGenerated desc
+| take 50
